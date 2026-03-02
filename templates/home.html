@@ -61,6 +61,11 @@
         .done-btn {
             background-color: #2e7d32;
         }
+         .done-btn1{
+            background-color:red;
+          
+        }
+
 
         .delete-btn {
             background-color: #d32f2f;
@@ -73,7 +78,11 @@
         .completed-card {
             background: white;
             padding: 15px;
+            margin-bottom:10px;
             border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
         }
 
@@ -122,9 +131,10 @@
                 <div>  {{t.task}}</div>
         
                 <div class="task-buttons">
-                    <button class="done-btn">✔ Mark as Done</button>
-                    <button class="delete-btn">🗑</button>
-                    <button class="edit-btn">✏</button>
+                   
+                  <a href="{% url 'mark_done' t.pk%}"><button class="done-btn" type="submit">✔ Mark as Done</button></a>
+                  <a href="{% url 'delete' t.pk%}"><button class="delete-btn" type="submit">🗑</button></a>
+                  <a href="{% url 'edit' t.pk%}"><button class="edit-btn" type="submit">✏</button></a>
                 </div>
             </div>
              {% endfor %}
@@ -134,10 +144,17 @@
         <!-- RIGHT SIDE -->
         <div class="right-section">
             <h2>Completed Tasks</h2>
-
+            {% for completed_task in completed_tasks %}
             <div class="completed-card">
-                This is the completed task.
+               {{completed_task.task }}
+                  <div class="task-buttons">
+                   
+            <a href="{% url 'mark_undone' completed_task.pk %}"><button class="done-btn1" type="submit">❌ Mark as UnDone</button></a>
+                   
+                </div>
             </div>
+         
+            {% endfor %}
         </div>
 
     </div>
